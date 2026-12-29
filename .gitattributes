@@ -1,0 +1,23 @@
+# Normalize line endings across Windows / Linux / macOS workstations.
+* text=auto eol=lf
+
+*.rs    text eol=lf
+*.toml  text eol=lf
+*.md    text eol=lf
+*.txt   text eol=lf
+*.wit   text eol=lf
+*.yml   text eol=lf
+*.yaml  text eol=lf
+*.json  text eol=lf
+*.sh    text eol=lf
+*.ps1   text eol=crlf
+Cargo.lock text eol=lf
+
+# Binary assets
+*.wasm  binary
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.webp  binary
+*.ico   binary
+*.gif   binary

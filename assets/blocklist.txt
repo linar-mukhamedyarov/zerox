@@ -1,0 +1,37 @@
+# hybrid-browser — стартовый список блокировки трекеров/рекламы (MVP).
+# Формат: одна domain-запись на строку; пустые строки и строки, начинающиеся с '#', игнорируются.
+# Запись "example.com" блокирует example.com и все его поддомены (a.example.com),
+# но НЕ "notexample.com". Регистр не важен. Владелец файла: PC1 (browser-net).
+# Полноценные правила adblock (element hiding, URL-пути) в MVP не поддерживаются.
+
+# --- Реклама ---
+doubleclick.net
+googlesyndication.com
+googleadservices.com
+adservice.google.com
+adnxs.com
+adsrvr.org
+criteo.com
+criteo.net
+taboola.com
+outbrain.com
+amazon-adsystem.com
+
+# --- Аналитика / телеметрия ---
+google-analytics.com
+googletagmanager.com
+googletagservices.com
+hotjar.com
+mixpanel.com
+segment.io
+segment.com
+amplitude.com
+fullstory.com
+mouseflow.com
+clarity.ms
+scorecardresearch.com
+quantserve.com
+comscore.com
+nr-data.net
+newrelic.com
+# sentry.io — раскомментируйте, если нужна телеметрия ошибок сторонних сайтов

@@ -1,0 +1,57 @@
+# hybrid-browser — пример конфигурации (MVP).
+# Скопируйте в config.toml рядом с исполняемым файлом или в корень репозитория.
+# Все поля опциональны: при отсутствии файла или поля применяются значения по умолчанию.
+# Относительные пути разрешаются относительно каталога, в котором лежит config.toml.
+
+[routing]
+# Автоматически переводить SPA-заглушку из NativeLight в Fallback.
+# false => вместо переключения показывается баннер с кнопкой "Открыть в полном режиме".
+auto_escalate_spa = true
+# Порог "почти пустого" видимого текста (символов) для SPA-эвристики.
+spa_min_text_chars = 200
+# Домены (и их поддомены), которые всегда открываются в Fallback.
+fallback_domains = [
+    "youtube.com",
+    "figma.com",
+    "docs.google.com",
+    "web.telegram.org",
+]
+# Домены (и их поддомены), которые всегда открываются в NativeLight
+# (перекрывает fallback_domains, но не ручной pin вкладки и не wasm://).
+native_pin_domains = []
+
+[memory]
+# Максимум одновременно живых экземпляров Fallback (wry/WebView).
+max_live_fallback_instances = 2
+# Через сколько секунд неактивности Fallback-вкладка выгружается (Suspended).
+fallback_idle_timeout_secs = 180
+# Лимит кеша статических ресурсов сессии, МБ (P2, FR-19).
+session_asset_cache_mb = 64
+
+[network]
+connect_timeout_secs = 10
+request_timeout_secs = 20
+max_redirects = 10
+# Максимальный размер HTML-документа, байт (10 МБ).
+max_html_bytes = 10485760
+# Максимальный размер подресурса (CSS/изображение), байт (8 МБ).
+max_resource_bytes = 8388608
+adblock_enabled = true
+blocklist_path = "assets/blocklist.txt"
+
+[wasm]
+# Каталог, из которого разрешается схема wasm://<name> => <apps_dir>/<name>.wasm.
+apps_dir = "assets/wasm"
+max_memory_mb = 32
+max_nodes = 10000
+fuel_per_call = 5000000
+# Максимальная длина строки label в ui-tree, байт (64 КБ).
+max_label_bytes = 65536
+# Жёсткий таймаут одного вызова render()/on-event() (epoch interruption), мс.
+call_timeout_ms = 500
+
+[ui]
+show_telemetry_overlay = true
+# "embedded_or_separate" (auto: пробуем встроить, при конфликте — отдельное окно)
+# | "embedded" | "separate"
+fallback_window_mode = "embedded_or_separate"

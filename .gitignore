@@ -1,0 +1,19 @@
+# Rust build artifacts
+/target/
+/examples/**/target/
+
+# Local configuration and secrets (never commit real configs/tokens)
+/config.toml
+.env
+.env.*
+
+# Editors / OS
+.idea/
+.vscode/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+
+# Generated measurement raw dumps (aggregated reports in docs/reports are committed)
+/docs/reports/raw/

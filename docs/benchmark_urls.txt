@@ -1,0 +1,50 @@
+# hybrid-browser — контрольный набор URL для ПМИ (ТЗ §6.1)
+# Владелец: PC3 (QA). Статус: черновик к проверке доступности (QA-02), финализируется к Дню 6.
+#
+# Формат строки (TSV, разделитель — TAB):
+#   <категория><TAB><ожидаемый_режим><TAB><URL>
+#   категории:       doc | article | forum | spa | local
+#   ожидаемый_режим: native_light | fallback | wasm
+# Строки с '#' — комментарии. Пустые строки игнорируются.
+# <REPO> в file:// URL заменяется на абсолютный путь к корню репозитория при прогоне.
+#
+# Состав набора (20 позиций):
+#   doc      — 6  (5–6 по ТЗ)
+#   article  — 5  (4–5 по ТЗ)
+#   forum    — 3  (3–4 по ТЗ: форумы/каталоги)
+#   spa      — 4  (3–4 по ТЗ: тяжёлые SPA/видео)
+#   local    — 2  (1–2 по ТЗ: локальная фикстура + демо-wasm)
+# Негативные .wasm-фикстуры (stress-*) в набор не входят: они проверяются шагом 6 сценария ПМИ.
+#
+# При замене URL (недоступен/капча/гео-блок) — закомментируйте старую строку с причиной
+# и добавьте новую; замены перечислите в отчёте ПМИ.
+
+# --- Документация (6) ---
+doc	native_light	https://doc.rust-lang.org/book/
+doc	native_light	https://doc.rust-lang.org/std/index.html
+doc	native_light	https://developer.mozilla.org/en-US/docs/Web/HTML
+doc	native_light	https://developer.mozilla.org/en-US/docs/Web/CSS
+doc	native_light	https://kubernetes.io/docs/home/
+doc	native_light	https://docs.python.org/3/tutorial/index.html
+
+# --- Статьи / блоги / энциклопедии (5) ---
+article	native_light	https://blog.rust-lang.org/
+article	native_light	https://en.wikipedia.org/wiki/Web_browser
+article	native_light	https://en.wikipedia.org/wiki/Rust_(programming_language)
+article	native_light	https://www.paulgraham.com/articles.html
+article	native_light	https://lwn.net/Articles/
+
+# --- Форумы / каталоги (3) ---
+forum	native_light	https://news.ycombinator.com/
+forum	native_light	https://lobste.rs/
+forum	native_light	https://crates.io/crates/serde
+
+# --- Тяжёлые SPA / видео (4) ---
+spa	fallback	https://www.youtube.com/
+spa	fallback	https://excalidraw.com/
+spa	fallback	https://www.figma.com/
+spa	fallback	https://web.telegram.org/
+
+# --- Локальные (2) ---
+local	native_light	file://<REPO>/tests/fixtures/html/article.html
+local	wasm	wasm://demo-app

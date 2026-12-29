@@ -1,0 +1,64 @@
+package hybrid:browser-ui@0.1.0;
+
+// Контракт Component Model для режима WasmApp (MVP).
+// Владелец: PC3. Изменения — только через процесс изменения контракта
+// (docs/03-CONTRACTS.md, раздел "Изменение контракта").
+// Дерево виджетов передаётся плоской ареной (nodes + индексы в children),
+// без прямой рекурсии в типах.
+
+interface ui-types {
+    enum layout-dir {
+        row,
+        column,
+    }
+
+    record edge-insets {
+        top: f32,
+        right: f32,
+        bottom: f32,
+        left: f32,
+    }
+
+    record node-style {
+        direction: layout-dir,
+        gap: f32,
+        padding: edge-insets,
+        width: option<f32>,
+        height: option<f32>,
+        bg-color-rgba: option<u32>,
+        text-color-rgba: option<u32>,
+        font-size: option<f32>,
+    }
+
+    enum node-kind {
+        container,
+        text,
+        button,
+    }
+
+    record ui-node {
+        id: u32,
+        kind: node-kind,
+        label: option<string>,
+        style: node-style,
+        children: list<u32>,
+    }
+
+    record ui-tree {
+        root: u32,
+        nodes: list<ui-node>,
+    }
+
+    variant ui-event {
+        init,
+        click(u32),
+        tick(u64),
+    }
+}
+
+world app-guest {
+    use ui-types.{ui-tree, ui-event};
+
+    export render: func() -> ui-tree;
+    export on-event: func(ev: ui-event) -> bool;
+}
